@@ -20,10 +20,53 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 ## Program:
 
+#include <stdio.h>
 
+long long power(long long a, long long b, long long P)
+{
+    long long result = 1;
+
+    for (int i = 0; i < b; i++)
+        result = (result * a) % P;
+
+    return result;
+}
+
+int main()
+{
+    long long P, G, x, y, ka, kb;
+    long long a = 4, b = 3;
+
+    printf("\n***** Diffie-Hellman Key Exchange Algorithm *****\n");
+
+    printf("\nEnter the value of P: ");
+    scanf("%lld", &P);
+
+    printf("The value of P: %lld\n", P);
+
+    printf("Enter the value of G: ");
+    scanf("%lld", &G);
+
+    printf("The value of G: %lld\n", G);
+
+    printf("\nThe private key a for Alice: %lld\n", a);
+    x = power(G, a, P);
+
+    printf("The private key b for Bob: %lld\n", b);
+    y = power(G, b, P);
+
+    ka = power(y, a, P);
+    kb = power(x, b, P);
+
+    printf("\nSecret key for Alice is: %lld\n", ka);
+    printf("Secret key for Bob is: %lld\n", kb);
+
+    return 0;
+}
 
 ## Output:
 
+<img width="1207" height="601" alt="image" src="https://github.com/user-attachments/assets/7d457c3f-21ed-4dda-8a75-188629af8f99" />
 
 
 ## Result:
